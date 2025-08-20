@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!isPlaying) return;
         hook.style.top = '85%';
         setTimeout(() => {
-            hook.style.top = '10%';
+            hook.style.top = '0%';
             checkCollision();
         }, 500);
     }
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         isPlaying = true;
         hookPosition = 50;
         hook.style.left = '50%';
-        hook.style.top = '10%';
+        hook.style.top = '0%';
         winModal.style.display = 'none';
     }
 
@@ -111,3 +111,38 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+
+function mostrarImagenesAleatorias() {
+
+    const todasLasImagenes = [
+        "img/regalo1.png",
+        "img/regalo2.png",
+        "img/regalo3.png",
+        "img/regalo4.png",
+        "img/regalo5.png",
+        "img/regalo6.png",
+        "img/regalo7.png",
+        "img/regalo8.png"
+    ];
+    
+
+    const imagenesMezcladas = todasLasImagenes.sort(() => 0.5 - Math.random());
+    const imagenesSeleccionadas  = imagenesMezcladas.slice(0, 4);
+    // Seleccionar una imagen aleatoria
+    
+    var imagenSeleccionada = imagenesSeleccionadas[0];
+    document.querySelector("#prize1 img").src = imagenSeleccionada;
+     imagenSeleccionada = imagenesSeleccionadas[1];
+    document.querySelector("#prize2 img").src = imagenSeleccionada;
+
+     imagenSeleccionada = imagenesSeleccionadas[2];
+    document.querySelector("#prize3 img").src = imagenSeleccionada;
+
+     imagenSeleccionada = imagenesSeleccionadas[3];
+    document.querySelector("#prize4 img").src = imagenSeleccionada;
+
+}
+
+
+window.onload = mostrarImagenesAleatorias;
